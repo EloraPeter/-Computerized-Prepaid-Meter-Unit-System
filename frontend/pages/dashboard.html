@@ -25,10 +25,11 @@
     </nav>
   </header>
   <div class="dashboard-container">
-    <h1>Welcome to Your Dashboard</h1>
+      <p class="eyebrow">YOUR ACCOUNT OVERVIEW</p>
+    <div class="dashboard-heading"><div><h1>Welcome back</h1><p>Your meter activity, at a glance.</p></div><a class="cta-primary" href="recharge.html">Recharge meter</a></div>
     <div id="balance-container">
-      <h2>Your Balance: <span id="kwh-balance">Loading...</span> kWh</h2>
-      <button onclick="location.href='recharge.html'">Recharge</button>
+      <div><p class="balance-label">AVAILABLE ENERGY</p><h2><span id="kwh-balance">Loading...</span> <span class="unit">kWh</span></h2><p class="balance-note">Your current prepaid balance</p></div>
+      <a class="cta-secondary" href="profile.html">Manage profile</a>
     </div>
     <!-- Transaction History Section -->
     <div class="transaction-history">
@@ -36,11 +37,10 @@
       <div class="transaction-details">
         <p>You don't have any transaction history yet. Make a transaction and it will appear here.</p>
       </div>
-      <a href="#more-transactions" class="navbtn">View More Transactions</a>
+      <a href="transactions.html" class="navbtn">View transaction history</a>
     </div>
-    <button onclick="location.href='transactions.html'">Transaction History</button>
   </div>
-  
+
   <section id="footer" class="t">
     <div class="contact">
       <h3>Contact Us</h3>

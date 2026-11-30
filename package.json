@@ -4,7 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --check app.js && node --check server.js && node --check config/db.js && node --check routes/auth.js && node --check routes/dashboard.js && node --check routes/profile.js && node --check routes/recharge.js && node --check routes/transaction.js && node --check middleware/authMiddleware.js && node --check frontend/assets/js/main.js",
     "start": "node server.js"
   },
   "keywords": [],
