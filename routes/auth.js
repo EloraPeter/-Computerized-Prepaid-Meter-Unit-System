@@ -4,6 +4,13 @@ const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
 const router = express.Router();
 
+function signInToken(userId) {
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    throw new Error('JWT_SECRET must be configured with at least 32 characters');
+  }
+  return jwt.sign({ id: userId }, process.env.JWT_SECRET, { expiresIn: '1h' });
+}
+
 // Signup
 router.post('/signup', async (req, res) => {
   const { first_name, last_name, email, password } = req.body;
@@ -39,7 +46,7 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
-    const token = jwt.sign({ id: user.id }, 'your_secret_key', { expiresIn: '1h' });
+    const token = signInToken(user.id);
     res.json({ token, userId: user.id });
   } catch (err) {
     res.status(500).json({ message: 'Error logging in', error: err.message });
