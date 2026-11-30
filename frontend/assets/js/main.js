@@ -70,7 +70,7 @@ async function fetchBalance() {
 
     try {
         const response = await fetch(`${API_BASE}/dashboard/balance`, {
-            headers: { Authorization: token },
+            headers: { Authorization: `Bearer ${token}` },
         });
         const data = await response.json();
         // document.getElementById('kwh-balance').textContent = data.kwh_balance.toFixed(2);
@@ -91,7 +91,7 @@ async function fetchTransactions() {
     const token = localStorage.getItem("token");
     try {
         const response = await fetch(`${API_BASE}/transactions/history`, {
-            headers: { Authorization: token }
+            headers: { Authorization: `Bearer ${token}` }
         });
         const data = await response.json();
         const transactionList = document.getElementById('transaction-list');
@@ -138,7 +138,7 @@ async function rechargeAccount(event) {
     console.log("Request Body:", { amount, payment_method: paymentMethod }); // Debug request body
 
     try {
-        const response = await fetch(`${API_BASE}recharge`, {
+        const response = await fetch(`${API_BASE}/recharge/recharge`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -179,7 +179,10 @@ if (document.getElementById('kwh-balance')) {
     fetchBalance();
 }
 
-document.getElementById("logout-btn").addEventListener("click", () => {
-    localStorage.removeItem("token");
-    window.location.href = "index.html";
-});
+const logoutButton = document.getElementById("logout-btn");
+if (logoutButton) {
+    logoutButton.addEventListener("click", () => {
+        localStorage.removeItem("token");
+        window.location.href = "index.html";
+    });
+}

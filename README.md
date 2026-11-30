@@ -1,89 +1,92 @@
-# -Computerized-Prepaid-Meter-Unit-System
-ERD
-USECASE DIAGRAM
+# SmartMeter | Computerized Prepaid Meter Unit System
 
-This project is a prepaid energy meter system that allows users to:
+SmartMeter is a learning project for prepaid electricity account management. It includes a responsive browser interface and an Express API backed by PostgreSQL. The current API supports account signup/login, balance lookup, recharge recording, transaction history, and profile routes.
 
-- Sign up and log in to their account.
-- View their current energy balance.
-- Recharge their energy balance.
-- View transaction history.
-- Update their profile.
+> **Prototype status:** payment choices in the interface are not connected to a payment processor, and the project does not communicate with physical meter hardware or a utility vending service. Do not use it to collect real payments or issue real meter tokens.
 
 ## Features
-- Secure user authentication using JWT.
-- PostgreSQL database for user data and transactions.
-- Responsive frontend using plain HTML, CSS, and JavaScript.
 
-## Tech Stack
-- **Backend**: Node.js, Express.js, PostgreSQL
-- **Frontend**: HTML, CSS, JavaScript
-- **Authentication**: bcrypt.js, jsonwebtoken
+- Sign up and sign in with a JWT-backed API.
+- Review an account's kWh balance and transaction history.
+- Submit a recharge request and edit profile details.
+- Responsive pages for desktop and mobile, with clearer primary actions and keyboard focus states.
+- PostgreSQL connection settings supplied through environment variables.
 
-## Folder Structure
-project/
-├── backend/
-│   ├── config/                # Database connection configuration
-│   │   └── db.js
-│   ├── middleware/            # Middleware for authentication
-│   │   └── authMiddleware.js
-│   ├── routes/                # API route handlers
-│   │   ├── auth.js            # Signup and login routes
-│   │   ├── dashboard.js       # User dashboard data routes
-│   │   ├── profile.js         # Profile management routes
-│   │   ├── transaction.js     # Transaction history routes
-│   │   └── recharge.js        # Recharge functionality routes
-│   ├── app.js                 # Main server file
-│   ├── server.js
-│   └── package.json           # Node.js dependencies
-├── frontend/
-│   ├── assets/                # Static assets like CSS and JavaScript
-│   │   ├── css/
-│   │   │   └── style.css      # Styles for the frontend
-│   │   └── js/
-│   │       └── main.js        # Client-side JavaScript for interactions
-│   ├── pages/                 # HTML templates for the frontend
-│   │   ├── index.html         # Landing page
-│   │   ├── signup.html        # Signup page
-│   │   ├── login.html         # Login page
-│   │   ├── dashboard.html     # User dashboard
-│   │   ├── transactions.html  # Transaction history
-│   │   ├── recharge.html      # Recharge page
- 
-│   │   └── profile.html       # Profile management
-└── README.md                  # Project documentation
+## Technology
 
+- Node.js and Express
+- PostgreSQL (`pg`)
+- Plain HTML, CSS, and browser JavaScript
+- bcryptjs and jsonwebtoken
 
-## Setup
-1. Clone the repository.
-2. Install dependencies: `npm install express jsonwebtoken bcryptjs body-parser cors pg` `npm install -g nodemon`
-3. Start the server: `nodemon server.js`
-4. Open `frontend/pages/index.html` in your browser.
+## Requirements
 
-## Database
-Run the following commands to set up the PostgreSQL database:
+- Node.js 18 or later
+- PostgreSQL 13 or later
 
-CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    first_name VARCHAR(100),
-    last_name VARCHAR(100),
-    email VARCHAR(150) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    address VARCHAR(255),
-    created_at TIMESTAMP DEFAULT NOW()
-);
+## Local setup
 
-CREATE TABLE balances (
-    user_id INT REFERENCES users(id) ON DELETE CASCADE,
-    kwh_balance FLOAT DEFAULT 20.0,
-    PRIMARY KEY (user_id)
-);
+1. Clone this repository and install packages:
 
-CREATE TABLE transactions (
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES users(id) ON DELETE CASCADE,
-    amount FLOAT NOT NULL,
-    kwh FLOAT NOT NULL,
-    payment_method VARCHAR(50),
-    created_at TIMESTAMP DEFAULT NOW()
-);
+   ```sh
+   npm install
+   ```
+
+2. Create a PostgreSQL database named `cpmus`, then apply the schema in [`config/db design.sql`](config/db%20design.sql).
+
+3. Set the environment variables before starting the server:
+
+   ```sh
+   # PowerShell
+   $env:DB_USER = 'postgres'
+   $env:DB_PASSWORD = 'your-local-postgres-password'
+   $env:DB_HOST = 'localhost'
+   $env:DB_NAME = 'cpmus'
+   $env:DB_PORT = '5432'
+   $env:JWT_SECRET = 'replace-with-a-long-random-value'
+   ```
+
+   Optional: set `DB_SSL=true` for a PostgreSQL service that requires verified TLS. Never commit real credentials or JWT secrets.
+
+4. Start the API:
+
+   ```sh
+   npm start
+   ```
+
+5. Serve `frontend/` through a local static web server and open `pages/index.html`. The frontend currently expects the API at `http://localhost:5000`; update `API_BASE` in `frontend/assets/js/main.js` when hosting the API elsewhere. Opening the HTML with `file://` may cause browser CORS restrictions.
+
+## API routes
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| POST | `/auth/signup` | Create an account |
+| POST | `/auth/login` | Sign in and receive a token |
+| GET | `/dashboard/balance` | Read the signed-in account balance |
+| POST | `/recharge` | Submit a recharge request |
+| GET | `/transactions/history` | List account transactions |
+| GET/PUT | `/profile` | Read or update profile details |
+
+Protected routes expect an `Authorization: Bearer <token>` header. Confirm route-level behavior in the route files before building an external client.
+
+## Project layout
+
+```text
+config/       PostgreSQL connection and schema
+frontend/     Static pages, styles, images, and browser interactions
+middleware/   Authentication middleware
+routes/       Express API endpoints
+app.js        Express application
+server.js     HTTP server entry point
+```
+
+## Security and production work
+
+- Configure `DB_USER`, `DB_PASSWORD`, and `JWT_SECRET` outside source control. Rotate any credential that was previously committed.
+- Use HTTPS, restrictive CORS origins, request validation, rate limits, and secure session/token handling before public deployment.
+- Connect a real payment processor and utility vending integration with server-side verification and idempotency before accepting money or crediting energy.
+- Add automated API tests, migration management, audit logs, monitoring, and deployment-specific secret management before treating this as a production service.
+
+## License
+
+No license is currently specified. Ask the repository owner before reusing or redistributing this project.
