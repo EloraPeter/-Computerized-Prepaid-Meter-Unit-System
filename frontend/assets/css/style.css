@@ -749,6 +749,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .button-group { flex-direction:column; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+<<<<<<< HEAD
 
 /* Admin overview refresh */
 body:has(.admin-container) { min-height:100vh; background:#f3f7f5; }
@@ -784,3 +785,5 @@ body:has(.admin-container) #home-header { background:#123b34; }
   .admin-control .button-group { grid-column:auto; flex-direction:column; }
   .admin-control .admin-btn { width:100%; }
 }
+=======
+>>>>>>> origin/main
