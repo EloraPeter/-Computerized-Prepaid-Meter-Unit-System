@@ -1,9 +1,22 @@
-const API_BASE = 'http://localhost:5000';
+const API_BASE = window.SMARTMETER_API_BASE || 'http://localhost:5000';
+const IS_STATIC_PREVIEW = window.location.hostname.endsWith('.github.io');
+const STATIC_PREVIEW_MESSAGE = 'This is a static GitHub Pages preview. Account, balance, transaction, and recharge actions need the separately hosted API; no payment is processed here.';
+
+if (IS_STATIC_PREVIEW) {
+    document.addEventListener('DOMContentLoaded', () => {
+        const notice = document.createElement('p');
+        notice.setAttribute('role', 'status');
+        notice.textContent = STATIC_PREVIEW_MESSAGE;
+        notice.style.cssText = 'margin:0;padding:12px 20px;background:#fff4cc;color:#573b00;text-align:center;font:500 14px/1.5 system-ui,sans-serif';
+        document.body.prepend(notice);
+    });
+}
 
 
 // Handle signup
 async function handleSignup(event) {
     event.preventDefault();
+    if (IS_STATIC_PREVIEW) return alert(STATIC_PREVIEW_MESSAGE);
     const firstName = document.getElementById('firstName').value;
     const lastName = document.getElementById('lastName').value;
     const email = document.getElementById('email').value;
@@ -31,6 +44,7 @@ async function handleSignup(event) {
 // Handle login
 async function handleLogin(event) {
     event.preventDefault();
+    if (IS_STATIC_PREVIEW) return alert(STATIC_PREVIEW_MESSAGE);
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
 
@@ -66,6 +80,10 @@ if (document.getElementById('loginForm')) {
 
 // Fetch user balance
 async function fetchBalance() {
+    if (IS_STATIC_PREVIEW) {
+        document.getElementById('kwh-balance').textContent = 'API setup required';
+        return;
+    }
     const token = localStorage.getItem("token");
 
     try {
@@ -88,6 +106,11 @@ async function fetchBalance() {
 
 // Fetch transaction history
 async function fetchTransactions() {
+    if (IS_STATIC_PREVIEW) {
+        const transactionList = document.getElementById('transaction-list');
+        transactionList.innerHTML = '<tr><td colspan="4">Transaction history appears after an API is configured.</td></tr>';
+        return;
+    }
     const token = localStorage.getItem("token");
     try {
         const response = await fetch(`${API_BASE}/transactions/history`, {
@@ -115,6 +138,7 @@ async function fetchTransactions() {
 //rechargeAccount
 async function rechargeAccount(event) {
     event.preventDefault();
+    if (IS_STATIC_PREVIEW) return alert(STATIC_PREVIEW_MESSAGE);
 
     const token = localStorage.getItem('token');
     console.log("Token:", token); // Debug token

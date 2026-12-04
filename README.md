@@ -54,7 +54,11 @@ SmartMeter is a learning project for prepaid electricity account management. It 
    npm start
    ```
 
-5. Serve `frontend/` through a local static web server and open `pages/index.html`. The frontend currently expects the API at `http://localhost:5000`; update `API_BASE` in `frontend/assets/js/main.js` when hosting the API elsewhere. Opening the HTML with `file://` may cause browser CORS restrictions.
+5. Serve `frontend/` through a local static web server and open `pages/index.html`. The frontend defaults to `http://localhost:5000`; set `window.SMARTMETER_API_BASE` before `assets/js/main.js` when the API is hosted elsewhere. Opening the HTML with `file://` may cause browser CORS restrictions.
+
+## GitHub Pages preview
+
+GitHub Pages publishes the static frontend from `main/docs`. The checked-in `docs/` site mirrors the browser pages and shared assets; its `index.html` opens the main SmartMeter page. This is a UI preview only: GitHub Pages cannot run the Express/PostgreSQL API, so account, balance, transaction, and recharge actions display a notice instead of calling a visitor's local computer. No real payments or meter vending are available. To connect a separately hosted API, define `window.SMARTMETER_API_BASE` before loading `assets/js/main.js` and configure that API to allow the Pages origin through CORS.
 
 ## API routes
 
